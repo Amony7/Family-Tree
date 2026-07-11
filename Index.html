@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shajarat Al-'A'ila — The Family Register</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Marcellus:wght@400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap');
+
+  :root{
+    --parchment:#f4ecd9;
+    --parchment-deep:#ece0c6;
+    --ink:#2b241a;
+    --ink-soft:#5a5040;
+    --ink-faint:#948a72;
+    --brass:#a9782f;
+    --brass-deep:#7d581f;
+    --line:#c9b98d;
+    --wife1:#8a5a3f;
+    --wife2:#3f6e5e;
+    --wife3:#5a4b7d;
+    --card:#fbf6e9;
+    --shadow: 0 1px 2px rgba(43,36,26,0.08);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(169,120,47,0.06), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(63,110,94,0.05), transparent 55%),
+      var(--parchment);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    min-height:100vh;
+    padding-bottom:80px;
+  }
+
+  /* subtle paper texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(43,36,26,0.015) 0px, transparent 1px, transparent 2px),
+      repeating-linear-gradient(90deg, rgba(43,36,26,0.012) 0px, transparent 1px, transparent 2px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{
+    position:relative;
+    text-align:center;
+    padding:52px 20px 34px;
+    z-index:1;
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--brass-deep);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Marcellus', serif;
+    font-size:clamp(30px,7vw,52px);
+    margin:0 0 8px;
+    font-weight:400;
+    letter-spacing:0.01em;
+  }
+  .subtitle{
+    font-size:18px;
+    color:var(--ink-soft);
+    font-style:italic;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .ornament{
+    width:120px; height:14px; margin:20px auto 0;
+    display:flex; align-items:center; justify-content:center;
+    gap:8px;
+  }
+  .ornament span{ display:block; width:44px; height:1px; background:var(--line); }
+  .ornament::before{ content:"❖"; color:var(--brass); font-size:14px; }
+
+  .stats-bar{
+    display:flex; justify-content:center; gap:36px; flex-wrap:wrap;
+    padding:0 20px 10px; position:relative; z-index:1;
+  }
+  .stat{ text-align:center; }
+  .stat .num{ font-family:'Marcellus',serif; font-size:26px; color:var(--brass-deep); display:block; }
+  .stat .lbl{ font-family:'Jost',sans-serif; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-faint); }
+
+  .controls{
+    max-width:640px; margin:28px auto 0; padding:0 20px;
+    position:relative; z-index:1;
+  }
+  #search{
+    width:100%;
+    font-family:'Cormorant Garamond', serif;
+    font-size:18px;
+    padding:12px 18px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--card);
+    color:var(--ink);
+    outline:none;
+  }
+  #search::placeholder{ color:var(--ink-faint); font-style:italic; }
+  #search:focus{ border-color:var(--brass); box-shadow:0 0 0 3px rgba(169,120,47,0.12); }
+
+  .legend{
+    display:flex; justify-content:center; gap:22px; flex-wrap:wrap;
+    font-family:'Jost',sans-serif; font-size:11px; letter-spacing:0.05em;
+    color:var(--ink-soft); margin-top:16px;
+  }
+  .legend .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align:middle; }
+
+  main{ max-width:920px; margin:0 auto; padding:30px 18px 0; position:relative; z-index:1; }
+
+  /* ROOT CARD */
+  .root-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:26px 28px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    margin-bottom:36px;
+  }
+  .root-card .name{ font-family:'Marcellus',serif; font-size:30px; }
+  .root-card .tag{ font-family:'Jost',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--brass-deep); margin-top:4px;}
+  .wives-row{
+    display:flex; justify-content:center; gap:14px; margin-top:18px; flex-wrap:wrap;
+  }
+  .wife-pill{
+    font-family:'Jost',sans-serif; font-size:12.5px; letter-spacing:0.03em;
+    padding:7px 14px; border-radius:20px; color:#fff; cursor:pointer;
+    border:none; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .wife-pill:hover{ transform:translateY(-1px); box-shadow:0 3px 8px rgba(0,0,0,0.15); }
+  .wife-pill.w1{ background:var(--wife1); }
+  .wife-pill.w2{ background:var(--wife2); }
+  .wife-pill.w3{ background:var(--wife3); }
+
+  /* BRANCH SECTIONS */
+  .branch{
+    margin-bottom:22px;
+    border:1px solid var(--line);
+    background:var(--card);
+    border-radius:3px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .branch-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px; cursor:pointer; user-select:none;
+    border-left:5px solid var(--wife-color, var(--brass));
+    background:linear-gradient(90deg, rgba(169,120,47,0.05), transparent 40%);
+  }
+  .branch-head:hover{ background:linear-gradient(90deg, rgba(169,120,47,0.09), transparent 40%); }
+  .branch-title{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .branch-title .wife-name{ font-family:'Marcellus',serif; font-size:23px; }
+  .branch-title .wife-meta{ font-family:'Jost',sans-serif; font-size:11px; color:var(--ink-faint); letter-spacing:0.05em; }
+  .chevron{ font-size:14px; color:var(--ink-faint); transition:transform .25s ease; }
+  .branch.open .chevron{ transform:rotate(90deg); }
+  .branch-body{
+    max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease;
+    padding:0 24px;
+  }
+  .branch.open .branch-body{ max-height:6000px; padding:6px 24px 24px; }
+
+  /* CHILD CARD */
+  .child{
+    border-top:1px dashed var(--line);
+    padding:16px 0 14px;
+  }
+  .child:first-child{ border-top:none; }
+  .child-head{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .child-name{
+    font-family:'Marcellus',serif; font-size:19px;
+  }
+  .child-tag{
+    font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:#fff; background:var(--brass); padding:2px 8px; border-radius:10px;
+  }
+  .child-tag.dec{ background:#8a5050; }
+  .badge-cross{
+    font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:0.03em;
+    color:var(--brass-deep); border:1px solid var(--brass); padding:1px 8px; border-radius:10px;
+    background:rgba(169,120,47,0.08);
+  }
+  .spouse-line{
+    font-size:16.5px; color:var(--ink-soft); margin-top:4px; font-style:italic;
+  }
+  .spouse-line b{ font-style:normal; color:var(--ink); font-weight:600; }
+  .kids-list{
+    margin-top:8px; font-size:16px; line-height:1.65; color:var(--ink);
+  }
+  .kids-list .kid{
+    display:inline-block; margin:0 10px 4px 0;
+    padding:2px 10px; background:var(--parchment-deep); border-radius:12px; border:1px solid var(--line);
+  }
+  .kid.tbd{ opacity:0.55; font-style:italic; border-style:dashed; }
+  .note{
+    font-family:'Jost',sans-serif; font-size:12px; color:var(--ink-faint); margin-top:6px; font-style:italic;
+  }
+  .grandkid-block{
+    margin-top:8px; padding-left:14px; border-left:2px solid var(--line);
+  }
+  .grandkid-block .gk-parent{ font-size:14.5px; color:var(--ink-soft); margin-bottom:3px; font-family:'Jost',sans-serif; letter-spacing:0.02em; }
+
+  .no-results{ text-align:center; color:var(--ink-faint); font-style:italic; padding:40px 0; display:none; }
+
+  /* VIEW TOGGLE */
+  .view-toggle{
+    display:flex; justify-content:center; gap:8px; margin:34px auto 0;
+    position:relative; z-index:1;
+  }
+  .view-toggle button{
+    font-family:'Jost',sans-serif; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:9px 22px; border-radius:20px; cursor:pointer;
+    border:1px solid var(--line); background:transparent; color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .view-toggle button.active{ background:var(--ink); color:var(--parchment); border-color:var(--ink); }
+  .view-toggle button:hover:not(.active){ border-color:var(--brass); color:var(--brass-deep); }
+
+  .view-panel{ display:none; }
+  .view-panel.active{ display:block; }
+
+  /* TREE VIEW */
+  #tree-view{ max-width:1400px; margin:0 auto; padding:20px 12px 0; position:relative; z-index:1; }
+  .tree-branch-title{
+    text-align:center; margin:38px 0 6px;
+  }
+  .tree-branch-title .tbt-name{ font-family:'Marcellus',serif; font-size:24px; }
+  .tree-branch-title .tbt-meta{ font-family:'Jost',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); }
+  .tree-scroll{
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    padding:30px 20px 44px;
+    border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, rgba(43,36,26,0.012) 0px, transparent 1px, transparent 2px),
+      var(--card);
+    border-radius:3px;
+    box-shadow:var(--shadow);
+  }
+  .scroll-hint{
+    text-align:center; font-family:'Jost',sans-serif; font-size:10.5px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--ink-faint); margin-top:8px;
+  }
+
+  .ftree, .ftree ul{ list-style:none; margin:0; padding:0; }
+  .ftree{ display:flex; width:max-content; margin:0 auto; }
+  .ftree ul{
+    display:flex; padding-top:26px; position:relative;
+  }
+  .ftree li{
+    display:flex; flex-direction:column; align-items:center;
+    padding:26px 10px 0; position:relative;
+  }
+  .ftree li::before, .ftree li::after{
+    content:''; position:absolute; top:0; right:50%;
+    border-top:1px solid var(--line); width:50%; height:26px;
+  }
+  .ftree li::after{ right:auto; left:50%; border-left:1px solid var(--line); }
+  .ftree li:only-child::after, .ftree li:only-child::before{ display:none; }
+  .ftree li:only-child{ padding-top:0; }
+  .ftree li:first-child::before, .ftree li:last-child::after{ border:0 none; }
+  .ftree li:last-child::before{ border-right:1px solid var(--line); border-radius:0 5px 0 0; }
+  .ftree li:first-child::after{ border-radius:5px 0 0 0; }
+  .ftree ul ul::before{
+    content:''; position:absolute; top:0; left:50%;
+    border-left:1px solid var(--line); width:0; height:26px;
+  }
+  .ftree > li{ padding-top:0; }
+  .ftree > li::before, .ftree > li::after{ display:none; }
+
+  .fnode{
+    display:inline-flex; flex-direction:column; align-items:center;
+    background:var(--parchment); border:1px solid var(--line); border-radius:4px;
+    padding:9px 14px; min-width:96px; white-space:nowrap;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .fnode .fname{ font-family:'Marcellus',serif; font-size:15.5px; line-height:1.2; }
+  .fnode .ftag{
+    font-family:'Jost',sans-serif; font-size:9px; letter-spacing:0.06em; text-transform:uppercase;
+    color:#fff; background:#8a5050; padding:1px 6px; border-radius:8px; margin-top:4px;
+  }
+  .fnode .fnote{
+    font-family:'Jost',sans-serif; font-size:9.5px; color:var(--ink-faint); font-style:italic;
+    margin-top:3px; white-space:normal; max-width:150px; text-align:center; line-height:1.35;
+  }
+  .fnode.root-node{ background:var(--ink); border-color:var(--ink); }
+  .fnode.root-node .fname{ color:var(--parchment); font-size:18px; }
+  .fnode.marriage{
+    background:transparent; border:1px dashed var(--line); box-shadow:none;
+    padding:5px 12px;
+  }
+  .fnode.marriage .fname{ font-size:13px; font-style:italic; color:var(--ink-soft); }
+  .fnode.tbd{ opacity:0.55; border-style:dashed; }
+  .fnode.cross{ border-color:var(--brass); box-shadow:0 0 0 3px rgba(169,120,47,0.1); }
+  .fnode.cross::after{
+    content:'⛓'; position:absolute; top:-9px; right:-9px;
+    background:var(--brass); color:#fff; font-size:9px;
+    width:17px; height:17px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .fnode.me{ border-color:#3f6e5e; box-shadow:0 0 0 3px rgba(63,110,94,0.12); }
+
+  .tree-legend{
+    display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:18px;
+    font-family:'Jost',sans-serif; font-size:11px; color:var(--ink-soft);
+  }
+  .tree-legend .ex{ display:inline-flex; align-items:center; gap:6px; }
+  .tree-legend .swatch{ width:14px; height:14px; border-radius:3px; display:inline-block; }
+
+  footer{
+    text-align:center; margin-top:50px; padding:24px 20px;
+    font-family:'Jost',sans-serif; font-size:11px; color:var(--ink-faint); letter-spacing:0.06em;
+  }
+
+  mark{ background:rgba(169,120,47,0.35); color:inherit; border-radius:2px; }
+
+  @media (max-width:600px){
+    .branch-head{ padding:14px 16px; }
+    .branch.open .branch-body{ padding:4px 16px 18px; }
+    .wife-pill{ font-size:11.5px; }
+  }
+
+  /* LANGUAGE TOGGLE */
+  .lang-toggle{
+    position:absolute; top:20px; right:20px; z-index:2;
+    display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  }
+  .lang-toggle button{
+    font-family:'Jost',sans-serif; font-size:12px; letter-spacing:0.05em;
+    padding:7px 16px; border:none; background:var(--card); color:var(--ink-soft); cursor:pointer;
+  }
+  .lang-toggle button.active{ background:var(--ink); color:var(--parchment); }
+  body.ar .lang-toggle{ right:auto; left:20px; }
+
+  /* ARABIC MODE */
+  body.ar{ direction:rtl; font-family:'Cairo', sans-serif; }
+  body.ar h1, body.ar .root-card .name, body.ar .wife-name, body.ar .child-name,
+  body.ar .tree-branch-title .tbt-name, body.ar .fnode.root-node .fname{
+    font-family:'Amiri', serif;
+  }
+  body.ar .eyebrow, body.ar .lbl, body.ar .wife-meta, body.ar .child-tag, body.ar .badge-cross,
+  body.ar .note, body.ar .ftag, body.ar .tbt-meta, body.ar .tree-legend, body.ar .scroll-hint,
+  body.ar footer, body.ar .view-toggle button, body.ar .lang-toggle button, body.ar .legend{
+    font-family:'Cairo', sans-serif;
+  }
+  body.ar .subtitle, body.ar .spouse-line, body.ar .kids-list, body.ar .fnode .fname{
+    font-family:'Amiri', serif;
+  }
+  body.ar .legend .dot{ margin-right:0; margin-left:6px; }
+  body.ar .grandkid-block{ padding-left:0; padding-right:14px; border-left:none; border-right:2px solid var(--line); }
+  body.ar .branch-head{ border-left:none; border-right:5px solid var(--wife-color, var(--brass)); }
+  body.ar .branch.open .chevron{ transform:rotate(-90deg); }
+  /* keep the tree diagram's structural layout left-to-right so connector lines don't break,
+     but isolate Arabic text runs inside nodes so words render in correct order */
+  body.ar .tree-scroll{ direction:ltr; }
+  body.ar .fnode .fname, body.ar .fnode .fnote, body.ar .fnode .ftag{
+    direction:rtl; unicode-bidi:isolate;
+  }
+  body.ar #tree-view > p, body.ar .tree-legend{ direction:rtl; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lang-toggle">
+    <button id="btn-lang-en" class="active">EN</button>
+    <button id="btn-lang-ar">عربي</button>
+  </div>
+  <div class="eyebrow" id="ui-eyebrow">Sijil al-'Usra · Family Register</div>
+  <h1 id="ui-title">The House of Adam</h1>
+  <p class="subtitle" id="ui-subtitle">Three wives, twelve generations of branches — a working record of who belongs to whom.</p>
+  <div class="ornament"><span></span><span></span></div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><span class="num" id="stat-people">—</span><span class="lbl" id="ui-lbl-people">People Recorded</span></div>
+  <div class="stat"><span class="num">3</span><span class="lbl" id="ui-lbl-wives">Wives of Adam</span></div>
+  <div class="stat"><span class="num" id="stat-gen">5</span><span class="lbl" id="ui-lbl-gen">Generations Deep</span></div>
+  <div class="stat"><span class="num" id="stat-tbd">—</span><span class="lbl" id="ui-lbl-tbd">Names Still Missing</span></div>
+</div>
+
+<div class="controls">
+  <input id="search" type="text" placeholder="Search a name — e.g. Mustafa, Ridwan, Kaltouma…" />
+  <div class="legend">
+    <span id="ui-legend-w1"><span class="dot" style="background:var(--wife1)"></span>Halima Yousif — 1st wife</span>
+    <span id="ui-legend-w2"><span class="dot" style="background:var(--wife2)"></span>Mastoura — 2nd wife</span>
+    <span id="ui-legend-w3"><span class="dot" style="background:var(--wife3)"></span>Fatima — 3rd wife</span>
+    <span id="ui-legend-cross"><span class="dot" style="background:var(--brass)"></span>Cross-branch marriage</span>
+  </div>
+</div>
+
+<div class="view-toggle">
+  <button id="btn-ledger" class="active">Ledger View</button>
+  <button id="btn-tree">Visual Tree</button>
+</div>
+
+<div id="ledger-view" class="view-panel active">
+  <main id="main"></main>
+  <div class="no-results" id="noresults">No one in the register matches that name.</div>
+</div>
+
+<div id="tree-view" class="view-panel">
+  <p id="ui-tree-intro" style="text-align:center; font-style:italic; color:var(--ink-soft); max-width:560px; margin:0 auto; font-size:15px;">
+    Each of Adam's three wives forms her own tree below. Marriages that reach across branches (a child of one wife marrying a grandchild of another) can't be drawn as a physical line without the whole thing collapsing into knots — those are marked <span style="color:var(--brass-deep);">⛓</span> instead, with a note on the node.
+  </p>
+  <div class="tree-legend">
+    <span class="ex" id="ui-tl-1"><span class="swatch" style="background:var(--ink)"></span>Root / wife</span>
+    <span class="ex" id="ui-tl-2"><span class="swatch" style="background:var(--parchment); border:1px solid var(--line);"></span>Person</span>
+    <span class="ex" id="ui-tl-3"><span class="swatch" style="background:transparent; border:1px dashed var(--line);"></span>Marriage</span>
+    <span class="ex" id="ui-tl-4"><span class="swatch" style="background:var(--parchment); border:1px solid var(--brass);"></span>⛓ Cross-branch marriage</span>
+    <span class="ex" id="ui-tl-5"><span class="swatch" style="background:var(--parchment); border:1px dashed var(--ink-faint); opacity:0.6;"></span>Name not yet known</span>
+  </div>
+  <div id="tree-container"></div>
+</div>
+
+<footer id="ui-footer">Compiled from family recollection · names in <span class="kid tbd" style="padding:1px 6px;">dashed pills</span> are still unconfirmed</footer>
+
+<script>
+const DATA = [
+  {
+    wife: "Halima Yousif", meta: "1st wife of Adam · b. 1995", metaAr: "الزوجة الأولى لآدم · ولدت 1995", color:"w1", key:"halima1",
+    children: [
+      {
+        name:"Mohammed", tag:"d. 2023",
+        spouses:[
+          { spouse:"Khadija", label:"1st wife",
+            kids:[
+              {name:"Maryam", note:"m. Mohammed \"Waweer\", son of Idris & Hawa", cross:true},
+              {name:"Ibrahim", note:"m. Alradiya, daughter of Idris & Halima", cross:true},
+              {name:"Adam", note:"m. Alradiya's elder sister, daughter of Idris & Halima", cross:true},
+              {name:"Abdullah", note:"m. Maryam (outside the family)", kids:["Aryam","Omar"]},
+              {name:"Nemat"}, {name:"Summayah"}, {name:"Eissa"}, {name:"Tayseer"}
+            ]
+          },
+          { spouse:"Kaltouma \"bint Al-Britawi\"", label:"2nd wife",
+            kids:[
+              {name:"Hamza", note:"m. Walaa", kids:["Ahmed","Mohammed","Joudy"]},
+              {name:"Qasim", note:"m. Sanaa", kids:["Nouran","Basayer","Mohammed","Ahmed"]},
+              {name:"Muna"}, {name:"Saddam"}, {name:"Mahdi"}, {name:"Iqbal"}
+            ]
+          },
+          { spouse:"Nemat", label:"3rd wife",
+            kids:[
+              {name:"Yasmeen", note:"m. Ridwan, son of Idris & Halima", cross:true},
+              {name:"Alnazir"}, {name:"Albashir"}, {name:"Mousa", tag:"d. 2024"}
+            ]
+          }
+        ]
+      },
+      {
+        name:"Idris",
+        spouses:[
+          { spouse:"Hawa", label:"1st wife",
+            kids:[
+              {name:"Mohammed \"Waweer\"", tag:"d. 2024", note:"m. Maryam, daughter of Mohammed & Khadija", cross:true},
+              {name:"Fatima", tag:"d. 2016"},
+              {name:"Abdullah \"Ezereq\""},
+              {name:"Bahar"}, {name:"Yaseen"}, {name:"— more, not yet recalled", tbd:true}
+            ]
+          },
+          { spouse:"Halima", label:"2nd wife of Idris",
+            kids:[
+              {name:"— eldest daughter", tbd:true, note:"m. Adam, son of Mohammed & Khadija", cross:true},
+              {name:"Alradiya", note:"m. Ibrahim, son of Mohammed & Khadija", cross:true},
+              {name:"Ruqiya"},
+              {name:"Ridwan", note:"m. Yasmeen, daughter of Mohammed & Nemat", cross:true}
+            ]
+          }
+        ]
+      },
+      {
+        name:"Mousa",
+        spouses:[
+          { spouse:"Halima Yousif Ali", label:"wife of Mousa",
+            kids:[ {name:"Yousif"}, {name:"Razan"}, {name:"Ghassan"}, {name:"Safwan"}, {name:"Omran", me:true} ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    wife:"Mastoura", meta:"2nd wife of Adam", metaAr:"الزوجة الثانية لآدم", color:"w2", key:"mastoura",
+    children:[
+      { name:"Aisha",
+        spouses:[{ spouse:"Bushara Yaqoub", label:"d. yesterday",
+          kids:[
+            {name:"Mustafa", note:"m. Einas, daughter of Manal — first cousins", cross:true},
+            {name:"Sabah"},{name:"Amin"},{name:"Jabir"},{name:"Ahmad"},{name:"Safeya"},{name:"Hiba"},{name:"Mudathir"},{name:"Nebras"}
+          ]}]
+      },
+      { name:"Halima", note:"spouse not yet recorded" },
+      { name:"Alsadig", spouses:[{ spouse:"— spouse unrecorded", kids:[{name:"Ahmed"}] }] },
+      { name:"Zakaria", spouses:[{ spouse:"Zamzam", kids:[{name:"Duha"},{name:"Tibyan"},{name:"Mohammed"},{name:"Wadah"},{name:"— 2 younger", tbd:true}] }] },
+      { name:"Jamal", spouses:[{ spouse:"Tayseer", kids:[{name:"Fady"},{name:"Mohammed"},{name:"Shady"},{name:"Renat"},{name:"Retal"},{name:"Moayad"}] }] },
+      { name:"Manal", spouses:[{ spouse:"— spouse unrecorded", kids:[
+        {name:"Alwali", tag:"d. 2025"},
+        {name:"Einas", note:"m. Mustafa, son of Aisha — first cousins", cross:true}
+      ] }] },
+      { name:"Zahra", note:"no further info recorded" },
+      { name:"Mahdi", spouses:[{ spouse:"Yusra", kids:[{name:"Marwan"},{name:"— 1 son, 1 daughter", tbd:true}] }] },
+      { name:"Ibtisam", spouses:[{ spouse:"Ahmad", kids:[] }] },
+      { name:"Abu bakr", tag:"d. at birth" },
+      { name:"Najah", spouses:[{ spouse:"— spouse unrecorded", kids:[{name:"— 3 daughters", tbd:true}] }] },
+      { name:"Badr", spouses:[{ spouse:"— spouse unrecorded", kids:[{name:"— 2 sons, 1 daughter", tbd:true}] }] },
+      { name:"Ibtihal \"Nunu\"", spouses:[{ spouse:"— spouse unrecorded", kids:[{name:"Safwan"},{name:"— 2 others", tbd:true}] }] }
+    ]
+  },
+  {
+    wife:"Fatima", meta:"3rd wife of Adam", metaAr:"الزوجة الثالثة لآدم", color:"w3", key:"fatima",
+    children:[
+      { name:"Nasreldin", spouses:[{ spouse:"— spouse unrecorded", kids:[{name:"— 1 daughter", tbd:true}] }] },
+      { name:"Salaheldin \"Abu Khashab\"", tag:"d. 2007" },
+      { name:"Najmeldin", tag:"d. 2025" },
+      { name:"Fakhreldin" }
+    ]
+  }
+];
+
+/* ---------- TRANSLATION LAYER ---------- */
+let LANG = 'en';
+
+const NAME_AR = {
+  "Adam Mohammed":"آدم محمد",
+  "Halima Yousif":"حليمة يوسف",
+  "Mastoura":"مستورة",
+  "Fatima":"فاطمة",
+  "Mohammed":"محمد",
+  "Khadija":"خديجة",
+  "Maryam":"مريم",
+  "Ibrahim":"إبراهيم",
+  "Adam":"آدم",
+  "Abdullah":"عبدالله",
+  "Nemat":"نعمت",
+  "Summayah":"سمية",
+  "Eissa":"عيسى",
+  "Tayseer":"تيسير",
+  "Aryam":"أريام",
+  "Omar":"عمر",
+  "Kaltouma \"bint Al-Britawi\"":"كلثومة \"بت البريطي\"",
+  "Hamza":"حمزة",
+  "Walaa":"ولاء",
+  "Ahmed":"أحمد",
+  "Mohammed \"Waweer\"":"محمد \"واوير\"",
+  "Joudy":"جودي",
+  "Qasim":"قاسم",
+  "Sanaa":"سناء",
+  "Nouran":"نوران",
+  "Basayer":"بشائر",
+  "Muna":"منى",
+  "Saddam":"صدام",
+  "Mahdi":"مهدي",
+  "Iqbal":"إقبال",
+  "Yasmeen":"ياسمين",
+  "Alnazir":"الناظر",
+  "Albashir":"البشير",
+  "Mousa":"موسى",
+  "Idris":"إدريس",
+  "Hawa":"حواء",
+  "Fatima \"d.2016\"":"فاطمة",
+  "Abdullah \"Ezereq\"":"عبدالله \"الأزرق\"",
+  "Bahar":"بهار",
+  "Yaseen":"ياسين",
+  "— more, not yet recalled":"— آخرون لم تُذكر أسماؤهم بعد",
+  "Halima":"حليمة",
+  "— eldest daughter":"— الابنة الكبرى",
+  "Alradiya":"الراضية",
+  "Ruqiya":"رقية",
+  "Ridwan":"رضوان",
+  "Halima Yousif Ali":"حليمة يوسف علي",
+  "Yousif":"يوسف",
+  "Razan":"رزان",
+  "Ghassan":"غسان",
+  "Safwan":"صفوان",
+  "Omran":"عمران",
+  "Aisha":"عائشة",
+  "Bushara Yaqoub":"بشرى يعقوب",
+  "Mustafa":"مصطفى",
+  "Einas":"إيناس",
+  "Sabah":"صباح",
+  "Amin":"أمين",
+  "Jabir":"جابر",
+  "Ahmad":"أحمد",
+  "Safeya":"صفية",
+  "Hiba":"هبة",
+  "Mudathir":"مدثر",
+  "Nebras":"نبراس",
+  "Alsadig":"الصادق",
+  "Zakaria":"زكريا",
+  "Zamzam":"زمزم",
+  "Duha":"ضحى",
+  "Tibyan":"تبيان",
+  "Wadah":"وضاح",
+  "— 2 younger":"— اثنان أصغر سنًا",
+  "Jamal":"جمال",
+  "Fady":"فادي",
+  "Shady":"شادي",
+  "Renat":"رينات",
+  "Retal":"ريتال",
+  "Moayad":"مؤيد",
+  "Manal":"منال",
+  "Alwali":"الوالي",
+  "Zahra":"زهرة",
+  "Yusra":"يسرى",
+  "Marwan":"مروان",
+  "— 1 son, 1 daughter":"— ابن وابنة",
+  "Ibtisam":"ابتسام",
+  "Abu bakr":"أبو بكر",
+  "Najah":"نجاح",
+  "— 3 daughters":"— ثلاث بنات",
+  "Badr":"بدر",
+  "— 2 sons, 1 daughter":"— ابنان وابنة",
+  "Ibtihal \"Nunu\"":"ابتهال \"نونو\"",
+  "— 2 others":"— اثنان آخران",
+  "Nasreldin":"نصر الدين",
+  "— 1 daughter":"— ابنة واحدة",
+  "Salaheldin \"Abu Khashab\"":"صلاح الدين \"أبوخشب\"",
+  "Najmeldin":"نجم الدين",
+  "Fakhreldin":"فخر الدين",
+  "— spouse unrecorded":"— الزوج/ة غير مسجل(ة)"
+};
+
+const TAG_AR = {
+  "d. 2023":"توفي 2023", "d. 2024":"توفي 2024", "d. 2016":"توفي 2016",
+  "d. 2025":"توفي 2025", "d. 2007":"توفي 2007", "d. yesterday":"توفي أمس",
+  "d. at birth":"توفي عند الولادة"
+};
+
+const LABEL_AR = {
+  "1st wife":"الزوجة الأولى", "2nd wife":"الزوجة الثانية", "3rd wife":"الزوجة الثالثة",
+  "2nd wife of Idris":"زوجة إدريس الثانية", "wife of Mousa":"زوجة موسى",
+  "d. yesterday":"توفي أمس"
+};
+
+const NOTE_AR = {
+  "m. Mohammed \"Waweer\", son of Idris & Hawa":"الزواج من محمد \"واوير\"، ابن إدريس وحواء",
+  "m. Alradiya, daughter of Idris & Halima":"الزواج من الراضية، ابنة إدريس وحليمة",
+  "m. Alradiya's elder sister, daughter of Idris & Halima":"الزواج من الأخت الكبرى للراضية، ابنة إدريس وحليمة",
+  "m. Maryam (outside the family)":"الزواج من مريم (من خارج العائلة)",
+  "m. Walaa":"الزواج من ولاء",
+  "m. Sanaa":"الزواج من سناء",
+  "m. Maryam, daughter of Mohammed & Khadija":"الزواج من مريم، ابنة محمد وخديجة",
+  "m. Ridwan, son of Idris & Halima":"الزواج من رضوان، ابن إدريس وحليمة",
+  "m. Adam, son of Mohammed & Khadija":"الزواج من آدم، ابن محمد وخديجة",
+  "m. Ibrahim, son of Mohammed & Khadija":"الزواج من إبراهيم، ابن محمد وخديجة",
+  "m. Yasmeen, daughter of Mohammed & Nemat":"الزواج من ياسمين، ابنة محمد ونعمت",
+  "m. Einas, daughter of Manal — first cousins":"الزواج من إيناس، ابنة منال — أبناء عمومة",
+  "m. Mustafa, son of Aisha — first cousins":"الزواج من مصطفى، ابن عائشة — أبناء عمومة",
+  "spouse not yet recorded":"الزوج/ة غير مسجل(ة) بعد",
+  "no further info recorded":"لا توجد معلومات إضافية"
+};
+
+const UI_EN = {
+  eyebrow:"Sijil al-'Usra · Family Register",
+  title:"The House of Adam",
+  subtitle:"Three wives, twelve generations of branches — a working record of who belongs to whom.",
+  lblPeople:"People Recorded", lblWives:"Wives of Adam", lblGen:"Generations Deep", lblTbd:"Names Still Missing",
+  searchPlaceholder:"Search a name — e.g. Mustafa, Ridwan, Kaltouma…",
+  legendW1:"Halima Yousif — 1st wife", legendW2:"Mastoura — 2nd wife", legendW3:"Fatima — 3rd wife",
+  legendCross:"Cross-branch marriage",
+  btnLedger:"Ledger View", btnTree:"Visual Tree",
+  rootTag:"Root of the Register",
+  childrenLabel:"children",
+  crossBadge:"cross-branch marriage",
+  meBadge:"that's you",
+  noKids:"no children recorded",
+  marriedPrefix:"m.",
+  noResults:"No one in the register matches that name.",
+  treeIntro:"Each of Adam's three wives forms her own tree below. Marriages that reach across branches (a child of one wife marrying a grandchild of another) can't be drawn as a physical line without the whole thing collapsing into knots — those are marked <span style=\"color:var(--brass-deep);\">⛓</span> instead, with a note on the node.",
+  tl1:"Root / wife", tl2:"Person", tl3:"Marriage", tl4:"⛓ Cross-branch marriage", tl5:"Name not yet known",
+  scrollHint:"← swipe to see the full branch →",
+  footer:"Compiled from family recollection · names in <span class=\"kid tbd\" style=\"padding:1px 6px;\">dashed pills</span> are still unconfirmed",
+  adamName:"Adam"
+};
+
+const UI_AR = {
+  eyebrow:"سجل الأسرة",
+  title:"بيت آدم",
+  subtitle:"ثلاث زوجات، وأجيال متعددة من الفروع — سجل عمل لمعرفة من ينتمي لمن.",
+  lblPeople:"الأفراد المسجّلون", lblWives:"زوجات آدم", lblGen:"عمق الأجيال", lblTbd:"أسماء لم تُذكر بعد",
+  searchPlaceholder:"ابحث عن اسم — مثل مصطفى، رضوان، كلثومة…",
+  legendW1:"حليمة يوسف — الزوجة الأولى", legendW2:"مستورة — الزوجة الثانية", legendW3:"فاطمة — الزوجة الثالثة",
+  legendCross:"زواج بين الفروع",
+  btnLedger:"عرض السجل", btnTree:"الشجرة المرئية",
+  rootTag:"جذر السجل",
+  childrenLabel:"أبناء",
+  crossBadge:"زواج بين الفروع",
+  meBadge:"هذا أنت",
+  noKids:"لا يوجد أبناء مسجّلون",
+  marriedPrefix:"الزواج من",
+  noResults:"لا يوجد أحد في السجل يطابق هذا الاسم.",
+  treeIntro:"كل زوجة من زوجات آدم الثلاث لها شجرتها الخاصة أدناه. الزيجات التي تمتد بين الفروع (كابن لزوجة يتزوج من حفيدة زوجة أخرى) لا يمكن رسمها كخط فعلي دون أن تتشابك الشجرة بالكامل — لذلك تُميَّز بعلامة <span style=\"color:var(--brass-deep);\">⛓</span> مع ملاحظة على العقدة.",
+  tl1:"الجذر / الزوجة", tl2:"فرد", tl3:"زواج", tl4:"⛓ زواج بين الفروع", tl5:"اسم غير معروف بعد",
+  scrollHint:"← اسحب لرؤية الفرع كاملاً →",
+  footer:"مُجمّع من ذاكرة العائلة · الأسماء في <span class=\"kid tbd\" style=\"padding:1px 6px;\">الفقاعات المتقطعة</span> لم تُؤكد بعد",
+  adamName:"آدم"
+};
+
+function U(key){ return (LANG==='ar' ? UI_AR : UI_EN)[key]; }
+function trName(n){ if(!n) return n; return LANG==='ar' ? (NAME_AR[n]||n) : n; }
+function trTag(t){ if(!t) return t; if(LANG!=='ar') return t; return TAG_AR[t] || t.replace(/^d\.\s*/,'توفي '); }
+function trLabel(l){ if(!l) return l; if(LANG!=='ar') return l; return LABEL_AR[l] || l; }
+function trNote(nt){ if(!nt) return nt; if(LANG!=='ar') return nt; return NOTE_AR[nt] || nt; }
+function trMeta(branch){ return LANG==='ar' ? (branch.metaAr||branch.meta) : branch.meta; }
+
+function applyStaticUI(){
+  document.getElementById('ui-eyebrow').textContent = U('eyebrow');
+  document.getElementById('ui-title').textContent = U('title');
+  document.getElementById('ui-subtitle').textContent = U('subtitle');
+  document.getElementById('ui-lbl-people').textContent = U('lblPeople');
+  document.getElementById('ui-lbl-wives').textContent = U('lblWives');
+  document.getElementById('ui-lbl-gen').textContent = U('lblGen');
+  document.getElementById('ui-lbl-tbd').textContent = U('lblTbd');
+  document.getElementById('search').setAttribute('placeholder', U('searchPlaceholder'));
+  document.getElementById('ui-legend-w1').innerHTML = `<span class="dot" style="background:var(--wife1)"></span>${U('legendW1')}`;
+  document.getElementById('ui-legend-w2').innerHTML = `<span class="dot" style="background:var(--wife2)"></span>${U('legendW2')}`;
+  document.getElementById('ui-legend-w3').innerHTML = `<span class="dot" style="background:var(--wife3)"></span>${U('legendW3')}`;
+  document.getElementById('ui-legend-cross').innerHTML = `<span class="dot" style="background:var(--brass)"></span>${U('legendCross')}`;
+  document.getElementById('btn-ledger').textContent = U('btnLedger');
+  document.getElementById('btn-tree').textContent = U('btnTree');
+  document.getElementById('noresults').textContent = U('noResults');
+  document.getElementById('ui-tree-intro').innerHTML = U('treeIntro');
+  document.getElementById('ui-tl-1').innerHTML = `<span class="swatch" style="background:var(--ink)"></span>${U('tl1')}`;
+  document.getElementById('ui-tl-2').innerHTML = `<span class="swatch" style="background:var(--parchment); border:1px solid var(--line);"></span>${U('tl2')}`;
+  document.getElementById('ui-tl-3').innerHTML = `<span class="swatch" style="background:transparent; border:1px dashed var(--line);"></span>${U('tl3')}`;
+  document.getElementById('ui-tl-4').innerHTML = `<span class="swatch" style="background:var(--parchment); border:1px solid var(--brass);"></span>${U('tl4')}`;
+  document.getElementById('ui-tl-5').innerHTML = `<span class="swatch" style="background:var(--parchment); border:1px dashed var(--ink-faint); opacity:0.6;"></span>${U('tl5')}`;
+  document.getElementById('ui-footer').innerHTML = U('footer');
+}
+
+function setLang(lang){
+  LANG = lang;
+  document.body.classList.toggle('ar', lang === 'ar');
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('btn-lang-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-lang-ar').classList.toggle('active', lang==='ar');
+  applyStaticUI();
+  render();
+  renderTrees();
+  wireEvents();
+  document.getElementById('branch-halima1').classList.add('open');
+}
+
+function esc(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function renderKid(k){
+  if(typeof k === "string") k = {name:k};
+  const tbd = k.tbd ? " tbd" : "";
+  return `<span class="kid${tbd}">${esc(trName(k.name))}</span>`;
+}
+
+function renderChild(c){
+  let html = `<div class="child" data-name="${esc(c.name.toLowerCase())}">`;
+  html += `<div class="child-head"><span class="child-name">${esc(trName(c.name))}</span>`;
+  if(c.tag) html += `<span class="child-tag${/d\./.test(c.tag)?' dec':''}">${esc(trTag(c.tag))}</span>`;
+  if(c.cross) html += `<span class="badge-cross">${esc(U('crossBadge'))}</span>`;
+  if(c.me) html += `<span class="badge-cross" style="border-color:#3f6e5e;color:#3f6e5e;">${esc(U('meBadge'))}</span>`;
+  html += `</div>`;
+  if(c.note) html += `<div class="spouse-line">${esc(trNote(c.note))}</div>`;
+
+  if(c.kids && c.kids.length){
+    html += `<div class="kids-list">${c.kids.map(renderKid).join("")}</div>`;
+  }
+
+  if(c.spouses && c.spouses.length){
+    c.spouses.forEach(sp=>{
+      html += `<div class="grandkid-block">`;
+      html += `<div class="spouse-line">${esc(U('marriedPrefix'))} <b>${esc(trName(sp.spouse))}</b>${sp.label?` <span class="note" style="display:inline">— ${esc(trLabel(sp.label))}</span>`:""}</div>`;
+      if(sp.kids && sp.kids.length){
+        html += `<div class="kids-list">${sp.kids.map(renderKid).join("")}</div>`;
+      } else if(sp.kids){
+        html += `<div class="note">${esc(U('noKids'))}</div>`;
+      }
+      html += `</div>`;
+    });
+  }
+  html += `</div>`;
+  return html;
+}
+
+function countPeople(){
+  let n = 1; // Adam
+  n += 3; // wives
+  DATA.forEach(branch=>{
+    branch.children.forEach(c=>{
+      n++;
+      (c.kids||[]).forEach(()=>n++);
+      (c.spouses||[]).forEach(sp=>{
+        n++; // spouse
+        (sp.kids||[]).forEach(k=>{
+          n++;
+          if(typeof k==='object' && k.kids) n += k.kids.length;
+        });
+      });
+    });
+  });
+  return n;
+}
+function countTBD(){
+  let n=0;
+  const str = JSON.stringify(DATA);
+  n += (str.match(/"tbd":true/g)||[]).length;
+  n += (str.match(/spouse unrecorded/g)||[]).length;
+  n += (str.match(/not yet recorded/g)||[]).length;
+  n += (str.match(/not yet recalled/g)||[]).length;
+  return n;
+}
+
+function render(){
+  const main = document.getElementById('main');
+  let html = `<div class="root-card">
+    <div class="name">${esc(trName("Adam Mohammed"))}</div>
+    <div class="tag">${esc(U('rootTag'))}</div>
+    <div class="wives-row">
+      <button class="wife-pill w1" data-jump="halima1">${esc(trName("Halima Yousif"))}</button>
+      <button class="wife-pill w2" data-jump="mastoura">${esc(trName("Mastoura"))}</button>
+      <button class="wife-pill w3" data-jump="fatima">${esc(trName("Fatima"))}</button>
+    </div>
+  </div>`;
+
+  DATA.forEach((branch, i)=>{
+    html += `<section class="branch" id="branch-${branch.key}" style="--wife-color:var(--${branch.color})">
+      <div class="branch-head" data-toggle="branch-${branch.key}">
+        <div class="branch-title">
+          <span class="wife-name">${esc(trName(branch.wife))}</span>
+          <span class="wife-meta">${esc(trMeta(branch))} · ${branch.children.length} ${esc(U('childrenLabel'))}</span>
+        </div>
+        <span class="chevron">▸</span>
+      </div>
+      <div class="branch-body">
+        ${branch.children.map(renderChild).join("")}
+      </div>
+    </section>`;
+  });
+
+  main.innerHTML = html;
+  document.getElementById('stat-people').textContent = countPeople();
+  document.getElementById('stat-tbd').textContent = countTBD();
+}
+
+/* ---------- VISUAL TREE (reuses same DATA) ---------- */
+
+function kidToFNode(k){
+  if(typeof k === "string") k = {name:k};
+  return {
+    label: trName(k.name),
+    tag: trTag(k.tag),
+    note: trNote(k.note),
+    cross: !!k.cross,
+    me: !!k.me,
+    tbd: !!k.tbd,
+    kids: (k.kids||[]).map(kidToFNode)
+  };
+}
+
+function marriageToFNode(sp){
+  return {
+    label: "⚭ " + trName(sp.spouse),
+    marriage:true,
+    note: sp.label ? trLabel(sp.label) : null,
+    tbd: /unrecorded/.test(sp.spouse),
+    kids: (sp.kids||[]).map(kidToFNode)
+  };
+}
+
+function childToFNode(c){
+  return {
+    label: trName(c.name),
+    tag: trTag(c.tag),
+    note: trNote(c.note),
+    tbd: !!c.tbd,
+    kids: (c.spouses||[]).map(marriageToFNode)
+  };
+}
+
+function renderFNode(node){
+  const classes = ["fnode"];
+  if(node.marriage) classes.push("marriage");
+  if(node.tbd) classes.push("tbd");
+  if(node.cross) classes.push("cross");
+  if(node.me) classes.push("me");
+  let html = `<div class="${classes.join(' ')}">`;
+  html += `<span class="fname">${esc(node.label)}</span>`;
+  if(node.tag) html += `<span class="ftag">${esc(node.tag)}</span>`;
+  if(node.note) html += `<span class="fnote">${esc(node.note)}</span>`;
+  html += `</div>`;
+  return html;
+}
+
+function renderFLi(node){
+  let html = `<li>${renderFNode(node)}`;
+  if(node.kids && node.kids.length){
+    html += `<ul>${node.kids.map(renderFLi).join("")}</ul>`;
+  }
+  html += `</li>`;
+  return html;
+}
+
+function renderTreeForBranch(branch){
+  const childNodes = branch.children.map(childToFNode);
+  let html = `<div class="tree-branch-title">
+    <div class="tbt-name">${esc(trName(branch.wife))}</div>
+    <div class="tbt-meta">${esc(trMeta(branch))}</div>
+  </div>
+  <div class="tree-scroll">
+    <ul class="ftree">
+      <li>
+        <div class="fnode root-node"><span class="fname">${esc(U('adamName'))} ⚭ ${esc(trName(branch.wife))}</span></div>
+        <ul>${childNodes.map(renderFLi).join("")}</ul>
+      </li>
+    </ul>
+  </div>
+  <div class="scroll-hint">${esc(U('scrollHint'))}</div>`;
+  return html;
+}
+
+function renderTrees(){
+  const container = document.getElementById('tree-container');
+  container.innerHTML = DATA.map(renderTreeForBranch).join("");
+}
+
+function toggle(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function jump(key){
+  const el = document.getElementById('branch-'+key);
+  el.classList.add('open');
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function wireEvents(){
+  document.querySelectorAll('[data-toggle]').forEach(el=>{
+    el.addEventListener('click', ()=> toggle(el.getAttribute('data-toggle')));
+  });
+  document.querySelectorAll('[data-jump]').forEach(el=>{
+    el.addEventListener('click', ()=> jump(el.getAttribute('data-jump')));
+  });
+}
+
+// open first branch by default
+applyStaticUI();
+render();
+renderTrees();
+wireEvents();
+document.getElementById('branch-halima1').classList.add('open');
+
+// language toggle
+document.getElementById('btn-lang-en').addEventListener('click', ()=> setLang('en'));
+document.getElementById('btn-lang-ar').addEventListener('click', ()=> setLang('ar'));
+
+// view toggle
+document.getElementById('btn-ledger').addEventListener('click', ()=>{
+  document.getElementById('btn-ledger').classList.add('active');
+  document.getElementById('btn-tree').classList.remove('active');
+  document.getElementById('ledger-view').classList.add('active');
+  document.getElementById('tree-view').classList.remove('active');
+});
+document.getElementById('btn-tree').addEventListener('click', ()=>{
+  document.getElementById('btn-tree').classList.add('active');
+  document.getElementById('btn-ledger').classList.remove('active');
+  document.getElementById('tree-view').classList.add('active');
+  document.getElementById('ledger-view').classList.remove('active');
+});
+
+// search
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.trim().toLowerCase();
+  const branches = document.querySelectorAll('.branch');
+  let anyMatch = false;
+  if(q === ""){
+    document.querySelectorAll('mark').forEach(m=>{ m.outerHTML = m.innerHTML; });
+    branches.forEach(b=>b.style.display='');
+    document.getElementById('noresults').style.display='none';
+    return;
+  }
+  branches.forEach(branch=>{
+    let branchMatch = false;
+    branch.querySelectorAll('.child').forEach(child=>{
+      const text = child.textContent.toLowerCase();
+      const match = text.includes(q);
+      child.style.display = match ? '' : 'none';
+      if(match) branchMatch = true;
+    });
+    branch.style.display = branchMatch ? '' : 'none';
+    if(branchMatch){ branch.classList.add('open'); anyMatch = true; }
+  });
+  document.getElementById('noresults').style.display = anyMatch ? 'none' : 'block';
+});
+</script>
+</body>
+</html>
